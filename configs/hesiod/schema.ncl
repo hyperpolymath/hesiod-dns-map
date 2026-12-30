@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MPL-2.0
 # Hesiod DNS configuration schema - Nickel type contracts
 
-let ServiceEntry = {
+let ServiceEntryContract = {
   name | String,
   host | String,
   port | Number,
@@ -9,7 +9,7 @@ let ServiceEntry = {
 }
 in
 
-let UserEntry = {
+let UserEntryContract = {
   username | String,
   uid | Number,
   gid | Number,
@@ -19,29 +19,29 @@ let UserEntry = {
 }
 in
 
-let GroupEntry = {
+let GroupEntryContract = {
   name | String,
   gid | Number,
   members | Array String | default = [],
 }
 in
 
-let HesiodConfig = {
+let HesiodConfigContract = {
   domain | String,
   lhs | String,
   rhs | String,
   ttl | Number | default = 300,
   dns_port | Number | default = 53,
   http_port | Number | default = 8080,
-  services | Array ServiceEntry | default = [],
-  users | Array UserEntry | default = [],
-  groups | Array GroupEntry | default = [],
+  services | Array ServiceEntryContract | default = [],
+  users | Array UserEntryContract | default = [],
+  groups | Array GroupEntryContract | default = [],
 }
 in
 
 {
-  ServiceEntry = ServiceEntry,
-  UserEntry = UserEntry,
-  GroupEntry = GroupEntry,
-  HesiodConfig = HesiodConfig,
+  ServiceEntry = ServiceEntryContract,
+  UserEntry = UserEntryContract,
+  GroupEntry = GroupEntryContract,
+  HesiodConfig = HesiodConfigContract,
 }

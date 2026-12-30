@@ -15,7 +15,7 @@ test:
     cargo test
 
 # Start the Hesiod DNS server (dev mode, port 5353)
-serve port="5353" http_port="8080":
+serve port="5353" http_port="8080": config-export
     cargo run --bin hesinfo -- serve --dns-port {{port}} --http-port {{http_port}} --config configs/hesiod/flatracoon.json
 
 # Look up a Hesiod record
@@ -23,7 +23,7 @@ lookup key map server="localhost" port="5353":
     cargo run --bin hesinfo -- lookup {{key}} {{map}} --server {{server}} --port {{port}}
 
 # Generate BIND-format zone files from Nickel config
-generate-zones:
+generate-zones: config-export
     cargo run --bin hesinfo -- generate --config configs/hesiod/flatracoon.json --output zones/generated.hs
 
 # Export Nickel config to JSON
