@@ -191,17 +191,18 @@ ipfs-data.filsys    HS  TXT "AFS /afs/flatracoon/ipfs rw"
 
 [source,bash]
 ----
-# 1. Generate zone files from registry
+# Prerequisites: Rust/cargo, just, and Nickel (config-export uses it).
+# 1. Generate zone files (exports configs/hesiod/flatracoon.json first)
 just generate-zones
 
-# 2. Deploy Hesiod DNS server
-just deploy
+# 2. Start the Hesiod DNS server (dev ports 5353/8080)
+just serve
 
-# 3. Test service discovery
-just query twingate.service
+# 3. Test service discovery (separate terminal)
+just lookup twingate service
 
-# 4. Register new service
-just register-service myapp 10.0.0.50:8080
+# To register a service, add it to configs/hesiod/flatracoon.ncl and
+# re-run `just config-export`; there is no register-service recipe.
 ----
 
 == Status
